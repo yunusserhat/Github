@@ -1,38 +1,63 @@
 ---
-title: "6. Hafta: Kuyruklar (Queues) ve Çift Uçlu Kuyruk (Deque)"
-linkTitle: "6. Hafta - Kuyruklar (Queues)"
+title: "6. Hafta: Özyineleme (Recursion)"
+linkTitle: "6. Hafta - Özyineleme"
 date: "2026-09-01"
 type: book
 weight: 70
-draft: true
+draft: false
 ---
 
-## 🚶 Kuyruk (Queue) Mantığı: FIFO
+## 📊 Ders Sunumu ve Slaytlar
 
-Kuyruk, elemanların arka uçtan (**Rear / Back**) eklendiği ve ön uçtan (**Front**) çıkarıldığı veri yapısıdır. **FIFO (First In, First Out - İlk Giren İlk Çıkar)** ilkesine dayanır.
+Ders sunumunu tarayıcıda doğrudan inceleyebilir veya sunum dosyasını indirebilirsiniz.
+
+{{< cta cta_text="📄 6. Hafta Slaytları (PDF)" cta_link="/courses/veri-yapilari/hafta-06-slayt.pdf" cta_new_tab="true" >}}
+
+1. [6. Hafta Slaytları (PDF olarak aç ve incele)](/courses/veri-yapilari/hafta-06-slayt.pdf)
+
+---
+
+## 🪞 Özyineleme (Recursion) Nedir?
+
+Özyineleme (recursion), bir problemi aynı problemin daha küçük bir kopyasına bağlayarak çözme yöntemidir. Her çağrıda çözülen soru aynı kalır, yalnızca girdi küçülür. İç içe klasörler, ağaç yapıları ve böl ve yönet algoritmaları bu mantıkla çalışır.
 
 <!--more-->
 
-### Temel İşlemler
-- `enqueue(item)`: Kuyruğun sonuna eleman ekler ($O(1)$).
-- `dequeue()`: Kuyruğun başındaki elemanı çıkarır ($O(1)$).
-- `front()`: En öndeki elemanı okur ($O(1)$).
+### İki Temel Bileşen
+
+1. **Temel Durum (Base Case).** Fonksiyonun yeni çağrı açmadan doğrudan sonuç döndürdüğü durma koşuludur. Durma koşulu eksikse veya adım durma koşulunu atlıyorsa Python `RecursionError` hatası verir.
+2. **Özyinelemeli Adım (Recursive Step).** Problemi küçülterek fonksiyonun kendi kopyasını çağırdığı ve dönen sonucu kullanarak kendi hesabını tamamladığı adımdır.
 
 ---
 
-## ⭕ Dairesel Kuyruk (Circular Queue)
+## 📚 Çağrı Yığını (Call Stack) ve Python Örnekleri
 
-Dizilerle kuyruk gerçeklenirken baştan çıkarılan elemanlar bellekte boşluk oluşturur ve indeksler sağa doğru kayar. Dairesel kuyruk yapısında modulo ($%$) aritmetiği kullanılarak son indekse ulaşıldığında dizi başına dönülür:
+Her özyinelemeli çağrı, çağrı yığınında (call stack) kendi yerel değişkenlerini ve dönüş noktasını tutan ayrı bir kayıt (frame) açar. En son açılan çağrı ilk yanıtı verir, bekleyen çağrılar sırayla tamamlanır.
 
-$$\text{next\_index} = (\text{index} + 1) \% \text{Kapasite}$$
+```python
+def factorial(n):
+    if n < 0:
+        raise ValueError("Negatif sayı")
+    if n == 0:
+        return 1
+    return n * factorial(n - 1)
+
+
+def sum_items(items, index=0):
+    if index == len(items):
+        return 0
+    rest = sum_items(items, index + 1)
+    return items[index] + rest
+```
 
 ---
 
-## ↔️ Çift Uçlu Kuyruk (Double-ended Queue - Deque)
+## ⚖️ Zaman, Bellek ve Yöntem Seçimi
 
-Hem baştan hem sondan $O(1)$ sürede eleman ekleme ve çıkarma işlemlerini destekleyen genel yapıdır (Python `collections.deque`).
+Düz bir Python listesinde toplam alırken döngü ve özyineleme farklı maliyetler üretir.
 
-### Kullanım Alanları
-- Yazıcı kuyrukları (Printer Spooling).
-- İşletim sistemlerinde süreç zamanlama (CPU Scheduling).
-- Graf algoritmalarında Genişlik Öncelikli Arama (BFS - Breadth-First Search).
+| Yöntem | Süre | Ek Alan | Baskın İş |
+| :--- | :---: | :---: | :--- |
+| **Döngü (Loop)** | $O(n)$ | $O(1)$ | Toplama |
+| **Konumla Özyineleme** | $O(n)$ | $O(n)$ | Bekleyen çağrılar |
+| **Dilimle (Slice) Özyineleme** | $O(n^2)$ | $O(n^2)$ | Açık çağrılardaki kopyalar |
