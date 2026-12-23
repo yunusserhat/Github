@@ -15,8 +15,6 @@ Ders sunumunu tarayıcıda doğrudan inceleyebilir veya sunum dosyasını indire
 
 1. [7. Hafta Slaytları (PDF olarak aç ve incele)](/courses/veri-yapilari/hafta-07-slayt.pdf)
 
-Bu konu, [10. haftadaki hash tablosuyla](/courses/veri-yapilari/hafta-10/) aynı derste işlenir.
-
 ---
 
 ## 🔍 Aradığımızı Nasıl Hızlı Buluruz?
@@ -136,4 +134,4 @@ def insertion_sort(items):
 
 Günlük işte sıralamayı kendimiz yazmayız. Python'da `sorted(items)` yeni ve sıralı bir liste verir.
 
-{{< cta cta_text="➡️ 10. Haftaya Geç: Hash Tablosu (Hash Table)" cta_link="/courses/veri-yapilari/hafta-10/" >}}
+{{< cta cta_text="➡️ 8. Haftaya Geç: Hash Tablosu (Hash Table)" cta_link="/courses/veri-yapilari/hafta-08/" >}}
