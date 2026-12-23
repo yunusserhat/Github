@@ -66,10 +66,10 @@ Bu ders temel veri yapılarını ve bu yapılar üzerinde çalışan temel algor
 | **4** | [Yığınlar (Stacks) ve LIFO Mimarisi](hafta-04) | LIFO Mantığı, Dizi ve Bağlı Liste İle Yığın Gerçekleme, Parantez Doğrulama | 🟢 Açık · [Slayt (PDF)](/courses/veri-yapilari/hafta-04-slayt.pdf) |
 | **5** | [Kuyruklar (Queues) ve Çift Uçlu Kuyruk (Deque)](hafta-05) | FIFO Mantığı, Dairesel Kuyruk (Circular Queue), Deque ve İş Akışları | 🟢 Açık · [Slayt (PDF)](/courses/veri-yapilari/hafta-05-slayt.pdf) |
 | **6** | [Özyineleme (Recursion) ve Böl-Yönet](hafta-06) | Rekürsif Fonksiyonlar, Base Case, Çağrı Yığını, Master Teoremi | 🟢 Açık · [Slayt (PDF)](/courses/veri-yapilari/hafta-06-slayt.pdf) |
-| **7** | Arama ve Basit Sıralama | Doğrusal ve İkili Arama, Seçerek/Eklemeli Sıralama, $O(n^2)$ Sıralamalar | ⏳ Hazırlanıyor |
+| **7** | [Arama ve Basit Sıralama](hafta-07) | Doğrusal ve İkili Arama, Seçerek/Eklemeli Sıralama, O(n²) Sıralamalar | 🟢 Açık · [Slayt (PDF)](/courses/veri-yapilari/hafta-07-slayt.pdf) |
 | **8** | Ara Sınav (Vize) & Algoritmik Değerlendirme | Dönem İçi Değerlendirme ve Karmaşıklık Analizi Sınavı | ⏳ Dönem İçi |
 | **9** | Böl ve Yönet ile Sıralama | Birleştirmeli (Merge) ve Hızlı (Quick) Sıralama, $O(n \log n)$ Karmaşıklık | ⏳ Hazırlanıyor |
-| **10** | Karma Tabloları (Hash Tables) ve Çakışma Yönetimi | Hashing Prensipleri, Çakışma Çözümü (Chaining & Open Addressing) | ⏳ Hazırlanıyor |
+| **10** | [Hash Tabloları (Hash Tables) ve Çakışma Yönetimi](hafta-10) | Hashing Prensipleri, Çakışma Çözümü (Chaining & Open Addressing) | 🟢 Açık · [Slayt (PDF)](/courses/veri-yapilari/hafta-10-slayt.pdf) |
 | **11** | Ağaçlar (Trees) ve İkili Ağaç Mimarisi | Ağaç Terminolojisi, İkili Ağaçlar, Ağaç Gezinmeleri (Pre/In/Postorder) | ⏳ Hazırlanıyor |
 | **12** | İkili Arama Ağaçları (Binary Search Trees - BST) | BST Özelliği, Arama, Ekleme, Düğüm Silme ($O(h)$ Karmaşıklık) | ⏳ Hazırlanıyor |
 | **13** | Yığınlar (Heaps) ve Öncelikli Kuyruklar | Max-Heap, Min-Heap, Heapify İşlemi, Priority Queue ve Heapsort | ⏳ Hazırlanıyor |
