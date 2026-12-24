@@ -66,7 +66,7 @@ Bu ders temel veri yapılarını ve bu yapılar üzerinde çalışan temel algor
 | **4** | [Yığınlar (Stacks) ve LIFO Mimarisi](hafta-04) | LIFO Mantığı, Dizi ve Bağlı Liste İle Yığın Gerçekleme, Parantez Doğrulama | 🟢 Açık · [Slayt (PDF)](/courses/veri-yapilari/hafta-04-slayt.pdf) |
 | **5** | [Kuyruklar (Queues) ve Çift Uçlu Kuyruk (Deque)](hafta-05) | FIFO Mantığı, Dairesel Kuyruk (Circular Queue), Deque ve İş Akışları | 🟢 Açık · [Slayt (PDF)](/courses/veri-yapilari/hafta-05-slayt.pdf) |
 | **6** | [Özyineleme (Recursion) ve Böl-Yönet](hafta-06) | Rekürsif Fonksiyonlar, Base Case, Çağrı Yığını, Master Teoremi | 🟢 Açık · [Slayt (PDF)](/courses/veri-yapilari/hafta-06-slayt.pdf) |
-| **7** | [Arama ve Basit Sıralama](hafta-07) | Doğrusal ve İkili Arama, Seçerek/Eklemeli Sıralama, O(n²) Sıralamalar | 🟢 Açık · [Slayt (PDF)](/courses/veri-yapilari/hafta-07-slayt.pdf) |
+| **7** | [Arama ve Basit Sıralama](hafta-07) | Doğrusal ve İkili Arama, Seçerek/Eklemeli Sıralama, O(n²) Sıralamalar | 🟢 Açık · [Slayt (PDF)](/courses/veri-yapilari/hafta-07-slayt.pdf) · [Notebook (.ipynb)](/courses/veri-yapilari/hafta-07-insertion-sort-rehberi.ipynb) |
 | **Vize** | Ara Sınav (Vize) & Algoritmik Değerlendirme | Dönem İçi Değerlendirme ve Karmaşıklık Analizi Sınavı | ⏳ Dönem İçi |
 | **8** | [Hash Tabloları (Hash Tables) ve Çakışma Yönetimi](hafta-08) | Hashing Prensipleri, Çakışma Çözümü (Chaining & Open Addressing) | 🟢 Açık · [Slayt (PDF)](/courses/veri-yapilari/hafta-08-slayt.pdf) |
 | **9** | Böl ve Yönet ile Sıralama | Birleştirmeli (Merge) ve Hızlı (Quick) Sıralama, $O(n \log n)$ Karmaşıklık | ⏳ Hazırlanıyor |

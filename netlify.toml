@@ -21,3 +21,9 @@
   package = "netlify-plugin-hugo-cache-resources"
   [plugins.inputs]
     debug = true
+
+[[headers]]
+  for = "/courses/veri-yapilari/*.ipynb"
+  [headers.values]
+    Content-Type = "application/x-ipynb+json"
+    Content-Disposition = "attachment"

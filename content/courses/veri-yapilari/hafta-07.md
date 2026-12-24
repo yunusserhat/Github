@@ -134,4 +134,16 @@ def insertion_sort(items):
 
 Günlük işte sıralamayı kendimiz yazmayız. Python'da `sorted(items)` yeni ve sıralı bir liste verir.
 
+---
+
+## 📓 Ek Kod Rehberi (Insertion Sort Notebook)
+
+Eklemeli sıralama (insertion sort) kodunun neden 0 yerine 1. index'ten başladığını, her satırın ne yaptığını ve satırlar değiştiğinde neyin bozulduğunu adım adım çalıştırarak incelemek için notebook dosyasını indirebilirsiniz.
+
+{{< cta cta_text="📥 Insertion Sort Kod Rehberi (.ipynb)" cta_link="/courses/veri-yapilari/hafta-07-insertion-sort-rehberi.ipynb" >}}
+
+1. [Insertion Sort Kod Rehberi (Jupyter Notebook, indir)](/courses/veri-yapilari/hafta-07-insertion-sort-rehberi.ipynb)
+
+Dosyayı bilgisayarınızda Jupyter Notebook ya da VS Code ile açabilir, kurulum yapmak istemezseniz Google Colab'a yükleyip tarayıcıdan çalıştırabilirsiniz.
+
 {{< cta cta_text="➡️ 8. Haftaya Geç: Hash Tablosu (Hash Table)" cta_link="/courses/veri-yapilari/hafta-08/" >}}
