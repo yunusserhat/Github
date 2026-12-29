@@ -1,7 +1,7 @@
 ---
-title: "12. Hafta. SQLite'da temel SQL sorguları, filtreleme ve veri güncelleme"
-linkTitle: "12. Hafta. Temel SQL sorguları"
-summary: "SELECT, WHERE, ORDER BY, LIMIT ile veri filtreleyin ve güvenli UPDATE ile DELETE işlemleri uygulayın."
+title: "12. Hafta. SQLite Online ile ilk tablo ve temel SQL sorguları"
+linkTitle: "12. Hafta. SQLite Online ve ilk sorgular"
+summary: "sqliteonline.com üzerinde katilimcilar tablosunu kurun, ilk dört kaydı ekleyin ve temel SELECT, WHERE, ORDER BY sorguları yazın."
 date: "2026-12-15"
 type: book
 weight: 130
@@ -9,64 +9,91 @@ weight: 130
 
 ## Hedef
 
-Geçen hafta oluşturduğunuz `etkinlik.db` veritabanından istediğiniz kayıtları `SELECT` komutlarıyla seçecek, koşullara göre filtreleyecek ve sıralayacaksınız. Dersin ikinci bölümünde mevcut bir kaydı `UPDATE` ile güncellemeyi ve hatalı bir kaydı `DELETE` ile güvenli biçimde silmeyi uygulayacaksınız.
+Tarayıcı üzerinden çalışan [SQLite Online](https://sqliteonline.com/) ortamında ilk veritabanı tablonuzu (`katilimcilar`) oluşturacak, dört kurgusal kayıt ekleyecek ve temel okuma sorgularını (`SELECT`, `FROM`, `WHERE`, `ORDER BY`) uygulayacaksınız.
 
-## Sorgu kartı
+## Temel SQL sözlüğü
 
-```sql
-SELECT katilimci_kodu, birim, oturum_kodu, materyal_tl
-FROM etkinlik_kayitlari
-WHERE durum = 'Onaylandı'
-ORDER BY katilimci_kodu ASC;
-```
+- **`CREATE TABLE`.** Yeni bir tablo şablonunu ve sütun veri türlerini tanımlar. Metinler için `TEXT`, tam sayılar için `INTEGER` kullanılır.
+- **`INSERT INTO ... VALUES`.** Tabloya yeni veri satırları ekler.
+- **`SELECT`.** Sonuçta hangi sütunların gösterileceğini belirler. `*` işareti tüm sütunları getirir. `SELECT` komutları veriyi yalnızca okur, tabloyu değiştirmez.
+- **`FROM`.** Verinin okunacağı tablo adını gösterir.
+- **`WHERE`.** Satırları koşula göre filtreler. Metin değerleri tek tırnakla (`'Muhasebe'`), sayılar tırnaksız (`150`) yazılır.
+- **`ORDER BY`.** Sonuçları artan (`ASC`) veya azalan (`DESC`) sırada düzenler.
 
-- `SELECT` hangi sütunların gösterileceğini belirtir.
-- `FROM` verinin hangi tablodan okunacağını belirler.
-- `WHERE` satırları filtreleyen koşuldur. Birden fazla koşul `AND` veya `OR` ile birleştirilir.
-- `IN (...)` birden çok değer listesi içinde eşleşme arar.
-- `LIKE` metin içinde kalıp araması yapar (`%` sıfır veya daha fazla karakteri temsil eder).
-- `ORDER BY` sonuçları artan (`ASC`) veya azalan (`DESC`) sırada düzenler. `LIMIT` gösterilecek en fazla satır sayısını sınırlar.
+## Adım adım uygulama
 
-## Güvenli güncelleme ve silme kuralı
+### 1. Ortamı açma ve ilk tabloyu kurma
 
-`UPDATE` ve `DELETE` komutları tablodaki veriyi kalıcı olarak değiştirir. Bu komutları **asla `WHERE` koşulu olmadan çalıştırmayın**. Koşul yazılmazsa tablodaki bütün satırlar değişir veya silinir. Güvenli alışkanlık olarak bir satırı güncellemeden veya silmeden önce aynı `WHERE` koşulunu `SELECT *` ile çalıştırıp ekranda tam olarak hedef satırı gördüğünüzü doğrulayın.
-
-## Laboratuvar görevi
-
-Geçen hafta Google Drive'a yüklediğiniz `etkinlik.db` dosyasını bilgisayarınıza indirip **DB Browser for SQLite** ile açın. **SQL Çalıştır (Execute SQL)** sekmesinde aşağıdaki görevleri sırayla yazıp çalıştırın.
-
-### Bölüm A. Veri seçme, filtreleme ve sıralama
-
-1. **Onaylı kayıtlar.** Durumu `'Onaylandı'` olan kayıtların `katilimci_kodu`, `birim`, `oturum_kodu` ve `materyal_tl` sütunlarını katılımcı koduna göre sıralı listeleyin. **8 satır** beklenir.
-2. **İki koşullu filtre.** `oturum_kodu = 'EXL'` ve `durum = 'Onaylandı'` koşulunu birlikte sağlayan katılımcıları listeleyin. **3 satır** (`K003`, `K006`, `K011`) beklenir.
-3. **Liste içinde arama (`IN`).** Oturum kodu `'EXL'` veya `'VTB'` olan tüm kayıtları `IN ('EXL', 'VTB')` kullanarak getirin ve oturum koduna göre sıralayın. **7 satır** beklenir.
-4. **Sıralama ve sınırlandırma (`ORDER BY` ve `LIMIT`).** `materyal_tl >= 180` olan kayıtları materyal tutarına göre büyükten küçüğe (`DESC`), eşitlikte katılımcı koduna göre artan sıralayarak yalnızca ilk **5 satırı** gösterin.
-5. **Metin kalıbı (`LIKE`).** Birim adı `'Sek'` ile başlayan kayıtları `WHERE birim LIKE 'Sek%'` koşuluyla listeleyin. **4 satır** beklenir.
-
-### Bölüm B. Güvenli `UPDATE` ve `DELETE`
-
-6. **Önce kontrol, sonra `UPDATE`.** `K002` kodlu katılımcının durumu `'Bekliyor'` görünüyor. Önce `SELECT * FROM etkinlik_kayitlari WHERE katilimci_kodu = 'K002';` ile tek satırı görün. Ardından şu güncellemeyi çalıştırın.
+1. Tarayıcınızda [sqliteonline.com](https://sqliteonline.com/) adresini açın ve sol menüde **SQLite** ortamının seçili olduğunu doğrulayın.
+2. Orta kod kutusundaki örnek satırı silin ve aşağıdaki tablo kurulum komutunu yazıp **Run** düğmesine basın.
 
 ```sql
-UPDATE etkinlik_kayitlari
-SET durum = 'Onaylandı'
-WHERE katilimci_kodu = 'K002';
+CREATE TABLE katilimcilar (
+    ad TEXT,
+    birim TEXT,
+    ucret INTEGER
+);
 ```
 
-7. **Önce kontrol, sonra `DELETE`.** İptal edilmiş son test kaydı olan `K012` satırını silmek için önce `SELECT * FROM etkinlik_kayitlari WHERE katilimci_kodu = 'K012';` komutunu çalıştırın. Tek satır gördükten sonra silme işlemini yapın.
+3. Tabloya ilk dört kurgusal kaydı eklemek için aşağıdaki `INSERT INTO` komutunu çalıştırın.
 
 ```sql
-DELETE FROM etkinlik_kayitlari
-WHERE katilimci_kodu = 'K012';
+INSERT INTO katilimcilar VALUES
+('Ali', 'Muhasebe', 100),
+('Ayse', 'Bilisim', 150),
+('Ece', 'Muhasebe', 200),
+('Can', 'Buro', 50);
 ```
 
-8. **Son durum kontrolü.** `SELECT COUNT(*) AS toplam_kayit FROM etkinlik_kayitlari;` komutunu çalıştırın. Sonuç **11** olmalıdır.
-9. **Kaydetme ve yükleme.** Üst araç çubuğundan **Değişiklikleri Yaz (Write Changes)** düğmesine basın. Yazdığınız sekiz sorguyu yorum satırlarıyla birlikte `02_temel_sorgular.sql` olarak kaydedin. Hem `02_temel_sorgular.sql` dosyasını hem de güncellenmiş `etkinlik.db` dosyasını Google Drive'daki `Ofis_Programlari/04_Veritabani/` klasörüne yükleyin.
+### 2. Temel okuma ve filtreleme sorguları
 
-## Laboratuvar kontrolü
+4. **Tüm tabloyu görme.** Aşağıdaki komutu çalıştırın ve dört satırın (`Ali`, `Ayse`, `Ece`, `Can`) geldiğini doğrulayın.
 
-- `K002` kaydının durumu `'Onaylandı'` oldu mu ve `K012` silindi mi?
-- Tabloda toplam **11 kayıt** kaldı mı?
-- **Değişiklikleri Yaz** düğmesine basılarak güncel `etkinlik.db` Drive'a yüklendi mi?
+```sql
+SELECT * FROM katilimcilar;
+```
 
-**Google Drive teslimi.** `Ofis_Programlari/04_Veritabani/02_temel_sorgular.sql` ve güncellenmiş `Ofis_Programlari/04_Veritabani/etkinlik.db`.
+5. **Belirli sütunlar ve metin koşulu (`WHERE`).** Yalnızca `Muhasebe` birimindeki katılımcıların ad ve ücret bilgilerini listeleyin. Beklenen sonuç **2 satır** (`Ali` 100 ve `Ece` 200) olur.
+
+```sql
+SELECT ad, ucret
+FROM katilimcilar
+WHERE birim = 'Muhasebe';
+```
+
+6. **Sayısal koşul ve azalan sıralama (`ORDER BY ... DESC`).** Ücreti 100 ve üzeri olan katılımcıları ücrete göre büyükten küçüğe sıralayın. Beklenen sonuç **3 satır** (`Ece` 200, `Ayse` 150, `Ali` 100) olur.
+
+```sql
+SELECT *
+FROM katilimcilar
+WHERE ucret >= 100
+ORDER BY ucret DESC;
+```
+
+7. **Alfabetik sıralama (`ASC`).** Tüm katılımcıları ada göre A'dan Z'ye listeleyin (`Ali`, `Ayse`, `Can`, `Ece`).
+
+```sql
+SELECT ad, birim, ucret
+FROM katilimcilar
+ORDER BY ad ASC;
+```
+
+### 3. Dosyaları kaydetme ve Drive teslimi
+
+8. Bilgisayarınızda **Not Defteri** açın ve yukarıda başarılı olan tüm SQL komutlarını sırayla yapıştırın. `Dosya → Farklı Kaydet` ekranında dosya türünü **Tüm dosyalar**, kodlamayı **UTF-8** seçerek `01_ilk_sorgular.sql` adıyla kaydedin. Dosya adının `.sql.txt` ile bitmediğini kontrol edin.
+9. SQLite Online üst menüsünden `File → Save DB` seçeneğiyle veritabanını bilgisayarınıza indirin ve adını `etkinlik.db` yapın.
+10. Hem `01_ilk_sorgular.sql` hem de `etkinlik.db` dosyasını Google Drive'daki `Ofis_Programlari/04_Veritabani/` klasörüne yükleyin.
+
+## Sık yapılan hatalar
+
+- **Tek tırnak unutmak.** `WHERE birim = Muhasebe` yazımı hata verir. Metin değerleri her zaman tek tırnak içinde (`'Muhasebe'`) yazılır.
+- **Harf büyüklüğü uyuşmazlığı.** `=` karşılaştırmasında `'muhasebe'` yazıldığında sonuç dönmez. Tablodaki yazım (`'Muhasebe'`) korunmalıdır.
+- **Fazla virgül bırakmak.** `SELECT` listesindeki son sütundan sonra `FROM` öncesinde virgül bırakılırsa sözdizimi hatası oluşur.
+
+## Kontrol listesi
+
+- `katilimcilar` tablosunda dört kayıt (`Ali`, `Ayse`, `Ece`, `Can`) eksiksiz görünüyor mu?
+- Tüm `SELECT`, `WHERE` ve `ORDER BY` sorguları beklenen satır sayılarını verdi mi?
+- `01_ilk_sorgular.sql` ve `etkinlik.db` dosyaları `Ofis_Programlari/04_Veritabani/` klasörüne yüklendi mi?
+
+**Google Drive teslimi.** `Ofis_Programlari/04_Veritabani/etkinlik.db` ve `Ofis_Programlari/04_Veritabani/01_ilk_sorgular.sql`.

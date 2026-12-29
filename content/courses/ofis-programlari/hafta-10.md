@@ -1,7 +1,7 @@
 ---
-title: "10. Hafta. Google Forms ile veri toplama ve veritabanına geçiş"
-linkTitle: "10. Hafta. Google Forms ve düzenli veri"
-summary: "Doğrulama kurallı katılım formu kurun, yanıtları tabloya aktarın ve veritabanı mantığına geçişi inceleyin."
+title: "10. Hafta. Google Forms ile yapılandırılmış veri toplama"
+linkTitle: "10. Hafta. Google Forms ile veri toplama"
+summary: "Doğrulama kurallı katılım formu kurun, soru türlerini doğru seçin ve kurgusal yanıtlarla formu test edin."
 date: "2026-12-01"
 type: book
 weight: 110
@@ -9,37 +9,42 @@ weight: 110
 
 ## Hedef
 
-Google Forms ile yapılandırılmış veri toplayacak, yanıtları elektronik tabloya aktaracak ve düz bir tablonun veri arttıkça neden yetersiz kaldığını gözlemleyeceksiniz. Bu hafta, gelecek hafta başlayacağımız SQLite veritabanı tasarımının temel kavramlarını (**tablo**, **alan**, **kayıt**, **veri türü** ve **benzersiz anahtar**) doğrudan kendi topladığınız veriler üzerinde göreceksiniz.
+Google Forms kullanarak kurumsal bir etkinlik için yapılandırılmış veri toplayacaksınız. Soru türlerinin veri kalitesine etkisini görecek, yanıt doğrulama kuralıyla hatalı girişleri form aşamasında engelleyecek ve kurgusal test yanıtlarıyla formun davranışını inceleyeceksiniz.
 
 ## Bilmeniz gerekenler
 
-- **Soru ve yanıt eşleştirmesi.** Bir formdaki her soru tabloda bir **alanı (sütunu)**, gönderilen her form ise bir **kaydı (satırı)** oluşturur.
-- **Serbest metin tuzağı.** Birim adını kısa yanıt olarak sorduğunuzda kullanıcılar `Sekreterlik`, `sekreterlik `, `Sekreterlk` gibi farklı yazımlar girer. Bu durum filtreleme ve sayma işlemlerini bozar. Sınırlı seçenekler için her zaman **Açılır menü** veya **Çoktan seçmeli** soru türü kullanılır.
-- **Kişisel veri gizliliği.** Gerçek ad, T.C. kimlik numarası, telefon veya kişisel e-posta gibi veriler gerekmedikçe toplanmaz. Uygulamalarımızda katılımcıları ayırt etmek için `K001` biçiminde kurgusal **katılımcı kodu** kullanırız.
-- **Düz tablonun sınırları.** Elektronik tablolar (Excel veya Google E-Tablolar) aynı katılımcı kodunun iki kez girilmesini kendiliğinden engellemez. Ayrıca oturum salonu veya kontenjanı değiştiğinde her satırı tek tek düzeltmek gerekir. Veritabanları bu sorunları **birincil anahtar** ve **ilişkili tablolar** ile çözer.
+- **Yapılandırılmış veri.** Mesajlaşma uygulamalarından veya e-postalardan dağınık metin halinde gelen başvuruları ayıklamak zaman alır. Önceden tanımlı alanlardan oluşan bir form kullanıldığında yüzlerce yanıt doğrudan düzenli sütunlara ve satırlara dökülür.
+- **Alan ve kayıt eşleşmesi.** Formda tanımlanan her soru arka plandaki tabloda bir **sütunu (alanı)**, gönderilen her form yanıtı ise bir **satırı (kaydı)** oluşturur.
+- **Serbest metin tuzağı.** Birim adını kısa yanıtla sorduğunuzda kullanıcılar `Sekreterlik`, `sekreterlik `, `Sekreterlk` ve `Büro` gibi farklı yazımlar girer. Elektronik tablo bu yazımları dört ayrı birim olarak sayar. Seçenekleri önceden bilinen alanlarda **Açılır menü** veya **Çoktan seçmeli** soru türü kullanılır.
+- **Kişisel veri minimizasyonu.** Bir etkinliğin oturum planlaması için gerekmeyen T.C. kimlik numarası, telefon veya adres gibi kişisel veriler toplanmaz. Uygulamalarda katılımcıları ayırt etmek için `K001` biçiminde kurgusal kodlar kullanılır.
 
-## Laboratuvar görevi
+## Soru türü seçimi
 
-1. Tarayıcınızda [Google Forms](https://docs.google.com/forms/) sayfasını açın ve `Kampüs Ofis Becerileri Günü Katılım Formu` başlıklı yeni bir form oluşturun.
-2. Form açıklamasına "Bu form eğitim amaçlı kurgusal veri toplamaktadır. Gerçek kişisel bilgi girmeyiniz." notunu ekleyin.
-3. Aşağıdaki dört soruyu ekleyin ve hepsini **Gerekli (Zorunlu)** yapın.
-   - **Katılımcı Kodu.** Kısa yanıt türünde olsun. Sağ alttaki üç noktadan **Yanıt doğrulama** açın, **Metin → İçerir** kuralına `K` yazın ve özel hata metnine `Kodu K001 biçiminde giriniz.` yazın.
-   - **Birim.** Açılır menü türünde olsun (`Sekreterlik`, `Muhasebe`, `İnsan Kaynakları`, `Bilişim`).
-   - **Oturum Tercihi.** Çoktan seçmeli türünde olsun (`Resmi Yazışma`, `Excel ile Veri Analizi`, `Etkili Sunum`, `Veritabanı Temelleri`).
-   - **Basılı Materyal Talebi.** Çoktan seçmeli türünde olsun (`Evet`, `Hayır`).
-4. Sağ üstteki **Önizleme (göz simgesi)** ile formu açın ve `K001` ile `K006` arasında **6 kurgusal yanıt** gönderin.
-5. Bilerek **yedinci bir yanıt** daha gönderin ve bu yanıtta daha önce kullandığınız `K002` kodunu tekrar girin. Formun bu tekrarı engellemediğini gözlemleyin.
-6. Formun **Yanıtlar** sekmesine geçin ve **E-Tablolara Bağla** düğmesiyle yeni bir Google E-Tablo oluşturun.
-7. Oluşan tabloyu inceleyin. `Zaman damgası` sütununun otomatik eklendiğini, soruların sütunlara ve yanıtların satırlara dönüştüğünü görün.
-8. Tabloyu `Dosya → İndir → Microsoft Excel (.xlsx)` adımıyla bilgisayarınıza indirin ve adını `Form_Yanitlari.xlsx` yapın.
-9. İndirdiğiniz dosyayı masaüstü Excel'de açın. `Katılımcı Kodu` sütununu seçip `Giriş → Koşullu Biçimlendirme → Hücre Kurallarını Vurgula → Yinelenen Değerler` aracıyla tekrar eden `K002` kaydını işaretleyin. Tablonun altına yeni bir satırda veya ayrı bir `Notlar` sayfasında yinelenen katılımcı kodunun raporlamada nasıl bir hataya yol açtığını tek cümleyle yazın.
-10. Kaydettiğiniz `Form_Yanitlari.xlsx` dosyasını Google Drive'daki `Ofis_Programlari/04_Veritabani/` klasörüne yükleyin.
+| Soru türü | Kullanım mantığı | Örnek alan |
+| :--- | :--- | :--- |
+| **Kısa yanıt** | Kısa serbest metin girişi alır. Mümkünse yanıt doğrulama ile sınırlandırılır. | Katılımcı Kodu |
+| **Açılır menü** | Sabit listeden tek bir seçenek seçtirir ve yazım hatalarını önler. | Birim |
+| **Çoktan seçmeli** | Az sayıdaki (2-5) seçenek arasından tek seçim yaptırır. | Oturum Tercihi, Materyal Talebi |
+| **Onay kutuları** | Birden fazla seçime izin verir. Tabloya virgüllü metin olarak düştüğü için sayma işlemlerini zorlaştırır. | Yalnızca çoklu seçimin zorunlu olduğu alanlar |
 
-## Laboratuvar kontrolü
+## Adım adım uygulama
 
-- Formda dört soru da zorunlu ve doğru soru türleriyle (açılır menü / çoktan seçmeli) tanımlandı mı?
-- `Katılımcı Kodu` sorusunda yanıt doğrulama kuralı çalışıyor mu?
-- Excel dosyasında yinelenen `K002` kodu koşullu biçimlendirmeyle vurgulandı mı?
-- Dosya `Ofis_Programlari/04_Veritabani/Form_Yanitlari.xlsx` olarak Google Drive'a yüklendi mi?
+1. **Yeni form açma.** Tarayıcınızda [Google Forms](https://docs.google.com/forms/) sayfasını açın ve **Boş form** seçin.
+2. **Başlık ve açıklama.** Form başlığına ve sol üstteki dosya adı kutusuna `Kampüs Ofis Becerileri Günü Katılım Formu` yazın. Form açıklamasına "Bu form eğitim amaçlı kurgusal veri toplamaktadır. Gerçek kişisel bilgi girmeyiniz." notunu ekleyin.
+3. **Soruları ekleme ve zorunlu yapma.** Aşağıdaki soruları sırayla ekleyin ve her soru kartının sağ altındaki **Gerekli** anahtarını açın. Kendi çalışmanızda benzer bir kurgusal soru ekleyerek en az 4-5 soruluk düzenli bir form oluşturabilirsiniz.
+   - **Katılımcı Kodu.** Türü **Kısa yanıt** olsun. Sağ alttaki üç noktadan **Yanıt doğrulama** seçeneğini açın. İlk kutuyu `Sayı` yerine **Metin** yapın, ikinci kutuyu **İçerir** bırakın ve üçüncü kutuya büyük harfle `K` yazın. Özel hata metnine `Kodu K001 biçiminde giriniz.` yazın.
+   - **Birim.** Türü **Açılır menü** olsun. Seçenekleri ayrı satırlar halinde `Sekreterlik`, `Muhasebe`, `İnsan Kaynakları` ve `Bilişim` olarak ekleyin.
+   - **Oturum Tercihi.** Türü **Çoktan seçmeli** olsun. Seçenekleri `Resmi Yazışma`, `Excel ile Veri Analizi`, `Etkili Sunum` ve `Veritabanı Temelleri` olarak ekleyin.
+   - **Basılı Materyal Talebi.** Türü **Çoktan seçmeli** olsun. Seçenekleri `Evet` ve `Hayır` olarak ekleyin.
+4. **Formu yayınlama ve önizleme.** Sağ üstte **Yayınla** düğmesi görünüyorsa önce formu yayınlayın. Ardından **Önizleme** (göz simgesi) düğmesiyle doldurulabilir formu yeni sekmede açın.
+5. **Doğrulama testi.** Katılımcı Kodu kutusuna bilerek `123` yazıp alt soruya geçin. Kırmızı hata uyarısının çıktığını görün. Kutuyu `K001` olarak düzeltip uyarının kalktığını doğrulayın.
+6. **Kurgusal yanıtlar ve kasıtlı tekrar.** `K001` ile `K006` arasında altı kurgusal yanıt gönderin. Her gönderimden sonra **Başka bir yanıt gönder** bağlantısını kullanın. Ardından yedinci bir yanıt daha gönderin ve bu yanıtta `K002` kodunu bilerek ikinci kez girin. Formun bu tekrarı engellemediğini gözlemleyin.
 
-**Google Drive teslimi.** `Ofis_Programlari/04_Veritabani/Form_Yanitlari.xlsx`. [Google Forms Yardım](https://support.google.com/docs/topic/9055404).
+## Kontrol listesi
+
+- Tüm sorularda **Gerekli** anahtarı açık ve kırmızı yıldız (`*`) görünüyor mu?
+- `Katılımcı Kodu` sorusunda `Metin → İçerir → K` doğrulama kuralı çalışıyor mu?
+- `Birim` sorusu açılır menü, `Oturum Tercihi` ve `Basılı Materyal Talebi` soruları çoktan seçmeli olarak tanımlandı mı?
+- En az 5-6 kurgusal yanıt ve kasıtlı bir tekrar kaydı gönderildi mi?
+
+**Google Drive teslimi.** Hazırladığınız Google Formu ve test yanıtları Google Drive hesabınızda kayıtlı olmalı, sonraki hafta dışa aktarmaya hazır beklemelidir. [Google Forms Yardım](https://support.google.com/docs/topic/9055404).

@@ -1,7 +1,7 @@
 ---
-title: "13. Hafta. SQL'de özetleme, gruplama ve iki tablolu ilişkiler"
-linkTitle: "13. Hafta. Gruplama ve tablo ilişkileri"
-summary: "COUNT, SUM, AVG, GROUP BY, HAVING ve INNER JOIN ile iki ilişkili tablodan özet raporlar üretin."
+title: "13. Hafta. SQL'de çoklu koşullar, arama, özetleme ve gruplama"
+linkTitle: "13. Hafta. Koşullar ve gruplama"
+summary: "katilimcilar tablosuna iki yeni kayıt ekleyin ve AND, OR, LIMIT, DISTINCT, LIKE, toplulaştırma fonksiyonları ile GROUP BY uygulayın."
 date: "2026-12-22"
 type: book
 weight: 140
@@ -9,59 +9,138 @@ weight: 140
 
 ## Hedef
 
-İlk yarıda Excel'de kullandığınız özetleme ve tablo eşleştirme işlemlerinin SQL karşılıklarını uygulayacaksınız. `GROUP BY` ve `HAVING` ile kategori bazlı özetler üretecek, ardından `INNER JOIN` kullanarak `etkinlik_kayitlari` ve `oturumlar` tablolarını ortak anahtar üzerinden birleştireceksiniz.
+Geçen hafta oluşturduğunuz `katilimcilar` tablosuna iki yeni kurgusal kayıt ekleyerek altı satıra çıkacaksınız. Ardından birden fazla koşulla filtreleme (`AND`, `OR`, `LIMIT`), tekrarsız liste (`DISTINCT`), kalıp araması (`LIKE`), Excel'deki özet fonksiyonlarının SQL karşılıkları (`COUNT`, `SUM`, `AVG`, `MIN`, `MAX`, `AS`) ve birim bazlı gruplama (`GROUP BY`) işlemlerini uygulayacaksınız.
 
-## Excel'den SQL'e köprü
+## Excel'den SQL'e özet fonksiyonları
 
-İlk yarıda öğrendiğiniz Excel işlevlerinin veritabanındaki doğrudan karşılıkları şöyledir.
-
-| Excel İşlevi | SQL Karşılığı | Kullanım Amacı |
+| Excel işlevi | SQL karşılığı | Görevi |
 | :--- | :--- | :--- |
-| `=EĞERSAY(...)` | `COUNT(*)` ve `GROUP BY` | Kategorilere göre kayıt sayısını bulma |
-| `=ETOPLA(...)` | `SUM(...)` ve `GROUP BY` | Kategorilere göre sayısal tutarları toplama |
-| `=ORTALAMA(...)` | `AVG(...)` | Sayısal alanın ortalamasını hesaplama |
-| `=MİN(...)` / `=MAK(...)` | `MIN(...)` / `MAX(...)` | En küçük ve en büyük değeri bulma |
-| `=DÜŞEYARA(...)` | `INNER JOIN ... ON` | Ortak kod üzerinden başka tablodan bilgi getirme |
+| `=BAĞ_DEĞ_DOLU_SAY(...)` | `COUNT(*)` | Tablodaki satır sayısını verir |
+| `=TOPLA(...)` | `SUM(ucret)` | Sayısal sütunun toplamını alır |
+| `=ORTALAMA(...)` | `AVG(ucret)` | Sayısal sütunun ortalamasını hesaplar |
+| `=MİN(...)` ve `=MAK(...)` | `MIN(ucret)` ve `MAX(ucret)` | En küçük ve en büyük değeri bulur |
+| `=EĞERSAY(...)` ve `=ETOPLA(...)` | `COUNT(*)` ve `SUM(...)` ile `GROUP BY` | Kategori bazında sayma ve toplama yapar |
 
-## Sorgu kartı
+## Adım adım uygulama
+
+### 1. Geçen haftayı açma ve iki yeni kayıt ekleme
+
+1. Tarayıcıda [sqliteonline.com](https://sqliteonline.com/) sayfasını açın ve sol menüden SQLite ortamını seçin.
+2. Önceki haftanın `etkinlik.db` dosyasını `File → Open DB` ile açın. Dosya yanınızda yoksa 12. haftadaki `CREATE TABLE` ve dört kayıtlı `INSERT INTO` komutlarını çalıştırarak aynı dört kaydı (`Ali`, `Ayse`, `Ece`, `Can`) kurun.
+3. İki yeni kurgusal kayıt ekleyin ve `SELECT * FROM katilimcilar;` ile toplam **6 satırı** doğrulayın.
+
+```sql
+INSERT INTO katilimcilar VALUES ('Deniz', 'Bilisim', 250);
+INSERT INTO katilimcilar VALUES ('Mert', 'Muhasebe', 150);
+```
+
+### 2. Çoklu koşullar ve sınırlama (`AND`, `OR`, `LIMIT`)
+
+4. **İki koşulu birlikte sağlayanlar (`AND`).** `AND` iki koşulun aynı anda doğru olmasını ister ve sonuç kümesini daraltır. Beklenen sonuç **2 satır** (`Ece` 200 ve `Mert` 150) olur.
+
+```sql
+SELECT * FROM katilimcilar
+WHERE birim = 'Muhasebe' AND ucret >= 150;
+```
+
+5. **Koşullardan en az birini sağlayanlar (`OR`).** `OR` ikinci koşulda sütun adının yeniden yazılmasını gerektirir (`birim = 'Bilisim' OR birim = 'Buro'`). Beklenen sonuç **3 satır** (`Ayse`, `Can`, `Deniz`) olur.
+
+```sql
+SELECT * FROM katilimcilar
+WHERE birim = 'Bilisim' OR birim = 'Buro';
+```
+
+6. **En yüksek iki ücret (`ORDER BY` ve `LIMIT`).** `LIMIT` sonuçtan yalnızca belirtilen sayıda satır getirir. Beklenen sonuç `Deniz` (250) ve `Ece` (200) olur.
+
+```sql
+SELECT * FROM katilimcilar
+ORDER BY ucret DESC
+LIMIT 2;
+```
+
+### 3. Tekrarsız liste ve metin araması (`DISTINCT`, `LIKE`)
+
+7. **Tekrarsız birimler (`DISTINCT`).** Tekrarlanan birim adlarını eleyerek her farklı birimi bir kez gösterir. Beklenen sonuç **3 satır** (`Muhasebe`, `Bilisim`, `Buro`) olur.
+
+```sql
+SELECT DISTINCT birim FROM katilimcilar;
+```
+
+8. **Kalıp araması (`LIKE`).** `%` işareti ardından sıfır veya daha fazla karakter gelebileceğini belirtir. A harfiyle başlayan adları listeleyin (**2 satır**. `Ali` ve `Ayse`).
+
+```sql
+SELECT * FROM katilimcilar
+WHERE ad LIKE 'A%';
+```
+
+Ek alıştırma olarak B harfiyle başlayan birimlerdeki kayıtları görmek için `WHERE birim LIKE 'B%'` koşulunu deneyin. Beklenen sonuç **3 satır** (`Ayse`, `Can`, `Deniz`) olur.
+
+### 4. Sayma ve özet hesaplar (`COUNT`, `SUM`, `AVG`, `MIN`, `MAX`, `AS`)
+
+9. **Toplam katılımcı sayısı (`COUNT`).** Beklenen sonuç **6** olur.
+
+```sql
+SELECT COUNT(*) FROM katilimcilar;
+```
+
+10. **Toplam ve ortalama ücret (`SUM`, `AVG`, `AS`).** `AS` sonuç sütununa anlaşılır başlık verir ve tablonun gerçek sütun adını değiştirmez. Beklenen değerler `toplam_ucret` için **900**, `ortalama_ucret` için **150.0** olur.
 
 ```sql
 SELECT
-    o.oturum_adi,
-    o.salon,
-    COUNT(k.kayit_id) AS onayli_katilimci,
-    SUM(k.materyal_tl) AS toplam_materyal_tl
-FROM etkinlik_kayitlari AS k
-INNER JOIN oturumlar AS o ON k.oturum_kodu = o.oturum_kodu
-WHERE k.durum = 'Onaylandı'
-GROUP BY o.oturum_kodu, o.oturum_adi, o.salon
-ORDER BY onayli_katilimci DESC;
+    SUM(ucret) AS toplam_ucret,
+    AVG(ucret) AS ortalama_ucret
+FROM katilimcilar;
 ```
 
-- `WHERE` gruplamadan **önce** tek tek satırları filtreler.
-- `HAVING` ise `GROUP BY` işleminden **sonra** grup özetlerini (örneğin `HAVING COUNT(*) >= 3`) filtreler.
-- `AS k` ve `AS o` tablo takma adlarıdır, iki tabloda aynı sütun adı geçtiğinde karışıklığı önler.
+11. **En düşük ve en yüksek ücret (`MIN`, `MAX`).** Beklenen değerler `en_dusuk` için **50**, `en_yuksek` için **250** olur.
 
-## Laboratuvar görevi
+```sql
+SELECT
+    MIN(ucret) AS en_dusuk,
+    MAX(ucret) AS en_yuksek
+FROM katilimcilar;
+```
 
-Geçen hafta güncellediğiniz **11 kayıtlı** `etkinlik.db` dosyasını Google Drive'dan indirip **DB Browser for SQLite** ile açın. Aşağıdaki beş sorguyu sırayla çalıştırıp sonuçları doğrulayın.
+### 5. Birimlere göre gruplama (`GROUP BY`)
 
-1. **Duruma göre kayıt sayısı.** `etkinlik_kayitlari` tablosunu `durum` sütununa göre gruplayın ve her durumdaki kayıt sayısını bulun. Beklenen sonuçlar `Onaylandı` için **9**, `Bekliyor` için **1**, `İptal` için **1** şeklindedir.
-2. **Birime göre onaylı katılımcı ve materyal toplamı.** Yalnızca `durum = 'Onaylandı'` olan kayıtları `birim` bazında gruplayın. Her birim için katılımcı sayısını (`COUNT(*)`), toplam materyal tutarını (`SUM(materyal_tl)`) ve ortalama tutarı (`ROUND(AVG(materyal_tl), 2)`) hesaplayın. Beklenen toplamlar `Sekreterlik` için **4 kişi ve 650 TL**, `Muhasebe` için **3 kişi ve 580 TL**, `Bilişim` için **2 kişi ve 380 TL** değerlerindedir.
-3. **Grupları `HAVING` ile filtreleme.** İkinci sorguya `HAVING COUNT(*) >= 3` koşulunu ekleyerek en az 3 onaylı katılımcısı olan birimleri listeleyin. Yalnızca `Sekreterlik` (**4**) ve `Muhasebe` (**3**) satırları görünmelidir.
-4. **İki tabloyu `INNER JOIN` ile birleştirme.** `etkinlik_kayitlari` ile `oturumlar` tablolarını `oturum_kodu` üzerinden birleştirin. Onaylı katılımcıların `katilimci_kodu`, `birim`, `oturum_adi` ve `salon` bilgilerini kod sırasıyla listeleyin. **9 satır** beklenir.
-5. **Oturum bazlı yönetici özeti.** Dördüncü sorgudaki `INNER JOIN` yapısını `GROUP BY` ile birleştirerek her oturum için `oturum_adi`, `salon`, `kontenjan`, `onayli_katilimci` ve `toplam_materyal_tl` değerlerini hesaplayın. Beklenen sonuçlar şöyledir.
-   - `Excel ile Veri Analizi` (`Lab-2`, kontenjan 25) için **4 katılımcı, 800 TL**.
-   - `Veritabanı Temelleri` (`Lab-2`, kontenjan 25) için **3 katılımcı, 540 TL**.
-   - `Etkili Sunum` (`Konferans`, kontenjan 40) için **1 katılımcı, 150 TL**.
-   - `Resmi Yazışma` (`Lab-1`, kontenjan 30) için **1 katılımcı, 120 TL**.
-6. Tüm beş sorguyu açıklamalı yorum satırlarıyla `03_ozet_ve_iliski.sql` dosyasına kaydedin ve Google Drive'daki `Ofis_Programlari/04_Veritabani/` klasörüne yükleyin.
+12. **Her birimde kaç kişi var?** `GROUP BY birim` aynı birime sahip satırları tek grupta toplar (`Bilisim` 2, `Buro` 1, `Muhasebe` 3).
 
-## Laboratuvar kontrolü
+```sql
+SELECT birim, COUNT(*) AS kisi_sayisi
+FROM katilimcilar
+GROUP BY birim;
+```
 
-- 12. haftadaki güncelleme ve silme işlemleri uygulanmış mı (`toplam 11 kayıt`, `9 Onaylandı`)?
-- `WHERE` ve `HAVING` farkı 3. sorguda doğru biçimde çalıştı mı?
-- 5. sorgunun genel onaylı materyal toplamı **1.610 TL** veriyor mu?
-- `03_ozet_ve_iliski.sql` dosyası Google Drive'daki `04_Veritabani` klasörüne yüklendi mi?
+13. **Birim bazlı kişi sayısı ve toplam ücret.** `SELECT` satırında hesap fonksiyonu dışında yazılan her sütun (`birim`), `GROUP BY` satırında da bulunmalıdır.
 
-**Google Drive teslimi.** `Ofis_Programlari/04_Veritabani/03_ozet_ve_iliski.sql`.
+```sql
+SELECT
+    birim,
+    COUNT(*) AS kisi_sayisi,
+    SUM(ucret) AS toplam_ucret
+FROM katilimcilar
+GROUP BY birim
+ORDER BY toplam_ucret DESC;
+```
+
+Beklenen sonuçlar aşağıdadır.
+
+| birim | kisi_sayisi | toplam_ucret |
+| :--- | :---: | :---: |
+| Muhasebe | 3 | 450 |
+| Bilisim | 2 | 400 |
+| Buro | 1 | 50 |
+
+### 6. Kaydetme ve Drive teslimi
+
+14. Bugün çalıştırdığınız iki `INSERT` komutunu ve tüm `SELECT` ile `GROUP BY` sorgularını Not Defteri'nde toplayın. Dosyayı UTF-8 kodlamasıyla `02_sorgular_ve_ozet.sql` adıyla kaydedin.
+15. Güncel 6 kayıtlı veritabanını `File → Save DB` yoluyla `etkinlik.db` olarak indirin ve her iki dosyayı Google Drive'daki `Ofis_Programlari/04_Veritabani/` klasörüne yükleyin.
+
+## Kontrol listesi
+
+- `katilimcilar` tablosunda `Deniz` ve `Mert` eklenerek toplam 6 satır oluştu mu?
+- `OR` sorgusunda ikinci koşulda `birim` sütun adı tekrar yazıldı mı?
+- `GROUP BY` sonucunda `Muhasebe` 450, `Bilisim` 400 ve `Buro` 50 toplamlarını verdi mi?
+- `02_sorgular_ve_ozet.sql` ve güncel `etkinlik.db` Drive'a yüklendi mi?
+
+**Google Drive teslimi.** `Ofis_Programlari/04_Veritabani/02_sorgular_ve_ozet.sql` ve güncel `Ofis_Programlari/04_Veritabani/etkinlik.db`.
