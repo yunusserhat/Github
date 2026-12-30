@@ -55,7 +55,7 @@ Bu ders temel veri yapılarını ve bu yapılar üzerinde çalışan temel algor
 
 ## 📚 Haftalık Ders İzlencesi (Syllabus)
 
-> ℹ️ **Haftalık Akış:** Ders izlencesi aşağıda özetlenmiştir. Her haftanın detaylı teorik anlatımları, kodları ve uygulama materyalleri ilgili hafta geldiğinde sırayla sol menüde erişime açılacaktır.
+> ℹ️ **Haftalık Akış:** 2026-2027 güz döneminde zorunlu nedenlerle 4 hafta ders işlenemediği için bu yılki akış 10 hafta olarak düzenlenmiştir. Gelecek yıllarda 14 haftalık genel plan uygulanacaktır. Her haftanın materyalleri ilgili hafta geldiğinde sol menüde erişime açılır.
 
 | Hafta | Konu Başlığı | Odak Konular ve Algoritmik Beceriler | Durum / Materyal |
 | :---: | :--- | :--- | :---: |
@@ -66,14 +66,10 @@ Bu ders temel veri yapılarını ve bu yapılar üzerinde çalışan temel algor
 | **4** | [Yığınlar (Stacks) ve LIFO Mimarisi](hafta-04) | LIFO Mantığı, Dizi ve Bağlı Liste İle Yığın Gerçekleme, Parantez Doğrulama | 🟢 Açık · [Slayt (PDF)](/courses/veri-yapilari/hafta-04-slayt.pdf) |
 | **5** | [Kuyruklar (Queues) ve Çift Uçlu Kuyruk (Deque)](hafta-05) | FIFO Mantığı, Dairesel Kuyruk (Circular Queue), Deque ve İş Akışları | 🟢 Açık · [Slayt (PDF)](/courses/veri-yapilari/hafta-05-slayt.pdf) |
 | **6** | [Özyineleme (Recursion) ve Böl-Yönet](hafta-06) | Rekürsif Fonksiyonlar, Base Case, Çağrı Yığını, Master Teoremi | 🟢 Açık · [Slayt (PDF)](/courses/veri-yapilari/hafta-06-slayt.pdf) |
-| **7** | [Arama ve Basit Sıralama](hafta-07) | Doğrusal ve İkili Arama, Seçerek/Eklemeli Sıralama, O(n²) Sıralamalar | 🟢 Açık · [Slayt (PDF)](/courses/veri-yapilari/hafta-07-slayt.pdf) · [Notebook (.ipynb)](/courses/veri-yapilari/hafta-07-insertion-sort-rehberi.ipynb) |
-| **Vize** | Ara Sınav (Vize) & Algoritmik Değerlendirme | Dönem İçi Değerlendirme ve Karmaşıklık Analizi Sınavı | ⏳ Dönem İçi |
-| **8** | [Hash Tabloları (Hash Tables) ve Çakışma Yönetimi](hafta-08) | Hashing Prensipleri, Çakışma Çözümü (Chaining & Open Addressing) | 🟢 Açık · [Slayt (PDF)](/courses/veri-yapilari/hafta-08-slayt.pdf) |
-| **9** | Böl ve Yönet ile Sıralama | Birleştirmeli (Merge) ve Hızlı (Quick) Sıralama, $O(n \log n)$ Karmaşıklık | ⏳ Hazırlanıyor |
-| **10** | Ağaçlar (Trees) ve İkili Ağaç Mimarisi | Ağaç Terminolojisi, İkili Ağaçlar, Ağaç Gezinmeleri (Pre/In/Postorder) | ⏳ Hazırlanıyor |
-| **11** | İkili Arama Ağaçları (Binary Search Trees - BST) | BST Özelliği, Arama, Ekleme, Düğüm Silme ($O(h)$ Karmaşıklık) | ⏳ Hazırlanıyor |
-| **12** | Yığınlar (Heaps) ve Öncelikli Kuyruklar | Max-Heap, Min-Heap, Heapify İşlemi, Priority Queue ve Heapsort | ⏳ Hazırlanıyor |
-| **13** | Çizgelere Giriş (Graphs) ve Temel Gezinmeler | Graf Gösterimleri (Adjacency Matrix/List), BFS ve DFS Algoritmaları | ⏳ Hazırlanıyor |
+| **7** | [Arama ve Sıralama](hafta-07) | Doğrusal ve İkili Arama, Selection, Insertion ve Merge Sort, O(n²) ve O(n log n) | 🟢 Açık · [Slayt (PDF)](/courses/veri-yapilari/hafta-07-slayt.pdf) · [Notebook (.ipynb)](/courses/veri-yapilari/hafta-07-insertion-sort-rehberi.ipynb) |
+| **8** | [Ara Sınav (Vize)](hafta-08) | 1 ile 3. Haftaların Konuları (Big O, Diziler ve Bağlı Liste) | ✅ Tamamlandı |
+| **9** | [Hash Tablosu (Hash Table), dict ve set](hafta-09) | Hash Fonksiyonu, Çakışma (Collision), Bucket, Python `dict` ve `set` | 🟢 Açık · [Slayt (PDF)](/courses/veri-yapilari/hafta-09-slayt.pdf) |
+| **10** | [Ağaç (Tree), BST, Heap, Graf (Graph) ve Dönem Özeti](hafta-10) | Tree, BST, Heap, Öncelik Kuyruğu, Graf (BFS) ve Dönem Özeti | 🟢 Açık · [Slayt (PDF)](/courses/veri-yapilari/hafta-10-slayt.pdf) |
 
 ---
 
