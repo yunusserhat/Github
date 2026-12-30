@@ -89,5 +89,6 @@ Bu ders temel veri yapılarını ve bu yapılar üzerinde çalışan temel algor
 - Cormen, T. H., Leiserson, C. E., Rivest, R. L., & Stein, C. *Introduction to Algorithms (CLRS)*. MIT Press.
 - Weiss, M. A. *Data Structures and Algorithm Analysis*. Pearson.
 - Sedgewick, R., & Wayne, K. *Algorithms*. Addison-Wesley.
+- [Veri Yapılarında Derinleşme (Ek Okuma)](ek-okuma) · [PDF](/courses/veri-yapilari/veri-yapilarinda-derinlesme.pdf)
 
 {{< cta cta_text="📖 Derse Başla (Giriş & Algoritmik Düşünme)" cta_link="giris" >}}
